@@ -1,6 +1,6 @@
 ---
 title: "Usage & Policies"
-description: "How Oraxen purchases, Studio, Atlas and our Discord community work, and how we handle your data."
+description: "Oraxen terms, privacy, refunds, and community rules."
 ---
 
 ## Terms
