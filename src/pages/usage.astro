@@ -1,0 +1,113 @@
+---
+import PolicyFooter from '../components/PolicyFooter.astro';
+import { Content, frontmatter, getHeadings } from '../content/usage.md';
+
+const sections = getHeadings().filter(({ depth }) => depth === 2);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#002727" />
+		<meta name="description" content={frontmatter.description} />
+		<meta name="robots" content="noindex" />
+		<link rel="icon" type="image/png" href="/logo.png" />
+		<title>{frontmatter.title} | Oraxen</title>
+	</head>
+	<body>
+		<main>
+			<header>
+				<a class="brand" href="/">
+					<img src="/logo.png" width="32" height="32" alt="" />
+					Oraxen
+				</a>
+				<h1>{frontmatter.title}</h1>
+				<p>{frontmatter.description}</p>
+				<p class="draft"><strong>Draft for review.</strong> Not in effect.</p>
+			</header>
+			<nav aria-label="On this page">
+				{sections.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
+			</nav>
+			<article>
+				<Content />
+			</article>
+		</main>
+		<PolicyFooter />
+	</body>
+</html>
+
+<style>
+	:global(body) {
+		margin: 0;
+		background: #002727;
+		color: #f1fff4;
+		font: 1rem/1.7 system-ui, sans-serif;
+	}
+	main {
+		max-width: 46rem;
+		margin: 0 auto;
+		padding: clamp(2rem, 7vw, 5rem) 1.25rem 4rem;
+		overflow-wrap: anywhere;
+	}
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.65rem;
+		letter-spacing: 0.08em;
+		font: bold 1.05rem 'Courier New', monospace;
+	}
+	.brand img {
+		image-rendering: pixelated;
+	}
+	h1 {
+		margin: 1rem 0 0;
+		font: bold clamp(2rem, 7vw, 3.4rem)/1.15 'Courier New', monospace;
+		letter-spacing: -0.035em;
+	}
+	header p {
+		max-width: 54ch;
+		color: #b6e8d2;
+	}
+	.draft {
+		font-size: 0.9rem;
+		color: #ffe38a;
+	}
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.4rem;
+		margin: 1.55rem 0;
+		padding: 0.75rem 1rem;
+		border: 2px solid #8fe7c26b;
+		border-radius: 0.15rem;
+		background: #0c4038;
+		box-shadow: 0 4px 0 #063a36;
+	}
+	a,
+	article :global(a) {
+		color: #8fe7c2;
+		text-underline-offset: 0.2em;
+	}
+	a:focus-visible,
+	article :global(a:focus-visible) {
+		outline: 2px solid #8fe7c2;
+		outline-offset: 3px;
+	}
+	article :global(h2) {
+		margin: 2.4rem 0 0.85rem;
+		padding-top: 0.75rem;
+		border-top: 1px solid #8fe7c250;
+		color: #8fe7c2;
+		font-family: 'Courier New', monospace;
+		scroll-margin-top: 1rem;
+	}
+	article :global(h3) {
+		margin: 1.5rem 0 0.35rem;
+		font-size: 1.12rem;
+	}
+	article :global(p) {
+		margin: 0 0 0.95rem;
+	}
+</style>
