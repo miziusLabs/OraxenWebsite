@@ -16,10 +16,6 @@ import { Content, frontmatter } from '../content/usage.md';
 	<body>
 		<main>
 			<header>
-				<a class="brand" href="/">
-					<img src="/logo.png" width="32" height="32" alt="" />
-					Oraxen
-				</a>
 				<h1>{frontmatter.title}</h1>
 			</header>
 			<article>
@@ -42,29 +38,17 @@ import { Content, frontmatter } from '../content/usage.md';
 		padding: clamp(2rem, 7vw, 5rem) 1.25rem 4rem;
 		overflow-wrap: anywhere;
 	}
-	.brand {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.65rem;
-		letter-spacing: 0.08em;
-		font-weight: 750;
-	}
-	.brand img {
-		image-rendering: pixelated;
-	}
 	h1 {
-		margin: 1rem 0 0;
+		margin: 0;
 		font-size: clamp(2.35rem, 7vw, 3.6rem);
 		font-weight: 800;
 		line-height: 1.1;
 		letter-spacing: -0.035em;
 	}
-	a,
 	article :global(a) {
 		color: #8fe7c2;
 		text-underline-offset: 0.2em;
 	}
-	a:focus-visible,
 	article :global(a:focus-visible) {
 		outline: 2px solid #8fe7c2;
 		outline-offset: 3px;
