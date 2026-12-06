@@ -9,11 +9,11 @@ description: "Oraxen terms, privacy, refunds, and community rules."
 
 ### What you get
 
-- **Plugin purchase:** Buying Oraxen gives you access to the Oraxen Minecraft plugin under the terms that apply to your purchase.
+- **Buying Oraxen** gives you access to the Oraxen Minecraft plugin under the terms that apply to your purchase.
 - The Oraxen website does not take payments. Check the listing and receipt on the marketplace you bought from for the seller and your purchase details.
-- **Studio and Atlas:** Studio and Atlas are separate services, not part of the plugin purchase.
+- **Studio and Atlas** are separate services, not part of the plugin purchase.
 - We may offer them for free or require an application or approval for some features. Creating a Studio account or buying the plugin does not guarantee access to those features or uninterrupted hosting.
-- **Self-compiling:** You can compile the plugin for your own use under the [Oraxen License](https://github.com/oraxen/oraxen/blob/master/LICENSE.md).
+- You can **compile the plugin** for your own use under the [Oraxen License](https://github.com/oraxen/oraxen/blob/master/LICENSE.md).
 - Do not share the plugin's source or distribute builds, including modified builds, without permission from the copyright holder.
 - This page does not replace the software license or take away rights it grants you.
 
@@ -41,7 +41,7 @@ This notice covers Oraxen's website, Studio, Atlas, and the Oraxen-operated part
 
 - Studio uses Supabase for sign-in and storage. You can sign in with email or connect a supported identity provider such as GitHub or Discord. Studio uses account and license-verification details to sign you in and manage access.
 - It stores content you create or upload and, if you pair a server, processes the workspace files you choose to sync. Only sync the files you intend to share with Studio.
-- **AI texture generation:** Studio sends your prompt to OpenAI to generate the image. The prompt may also appear in Studio's application logs.
+- If you use **AI texture generation**, Studio sends your prompt to OpenAI to generate the image. The prompt may also appear in Studio's application logs.
 - Do not put personal information, secrets, or private server details in prompts.
 
 - Studio can load Google Analytics when enabled. Analytics is separate from the features that sign you in or save a workspace.
@@ -70,7 +70,7 @@ This notice covers Oraxen's website, Studio, Atlas, and the Oraxen-operated part
 
 **[Before publishing, confirm the applicable legal bases and retention periods or criteria, provider roles and transfer safeguards, and the competent supervisory authority.]**
 
-Depending on the law that applies, you may have the right to:
+Depending on the law that applies, you may have the following rights.
 
 - Access, correct, or delete your data.
 - Restrict or object to its use.
