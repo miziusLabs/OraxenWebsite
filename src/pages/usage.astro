@@ -1,8 +1,5 @@
 ---
-import PolicyFooter from '../components/PolicyFooter.astro';
-import { Content, frontmatter, getHeadings } from '../content/usage.md';
-
-const sections = getHeadings().filter(({ depth }) => depth === 2);
+import { Content, frontmatter } from '../content/usage.md';
 ---
 
 <!doctype html>
@@ -24,17 +21,11 @@ const sections = getHeadings().filter(({ depth }) => depth === 2);
 					Oraxen
 				</a>
 				<h1>{frontmatter.title}</h1>
-				<p>{frontmatter.description}</p>
-				<p class="draft"><strong>Draft for review.</strong> Not in effect.</p>
 			</header>
-			<nav aria-label="On this page">
-				{sections.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
-			</nav>
 			<article>
 				<Content />
 			</article>
 		</main>
-		<PolicyFooter />
 	</body>
 </html>
 
@@ -56,34 +47,17 @@ const sections = getHeadings().filter(({ depth }) => depth === 2);
 		align-items: center;
 		gap: 0.65rem;
 		letter-spacing: 0.08em;
-		font: bold 1.05rem 'Courier New', monospace;
+		font-weight: 750;
 	}
 	.brand img {
 		image-rendering: pixelated;
 	}
 	h1 {
 		margin: 1rem 0 0;
-		font: bold clamp(2rem, 7vw, 3.4rem)/1.15 'Courier New', monospace;
+		font-size: clamp(2.35rem, 7vw, 3.6rem);
+		font-weight: 800;
+		line-height: 1.1;
 		letter-spacing: -0.035em;
-	}
-	header p {
-		max-width: 54ch;
-		color: #b6e8d2;
-	}
-	.draft {
-		font-size: 0.9rem;
-		color: #ffe38a;
-	}
-	nav {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem 1.4rem;
-		margin: 1.55rem 0;
-		padding: 0.75rem 1rem;
-		border: 2px solid #8fe7c26b;
-		border-radius: 0.15rem;
-		background: #0c4038;
-		box-shadow: 0 4px 0 #063a36;
 	}
 	a,
 	article :global(a) {
@@ -97,15 +71,16 @@ const sections = getHeadings().filter(({ depth }) => depth === 2);
 	}
 	article :global(h2) {
 		margin: 2.4rem 0 0.85rem;
-		padding-top: 0.75rem;
-		border-top: 1px solid #8fe7c250;
 		color: #8fe7c2;
-		font-family: 'Courier New', monospace;
+		font-size: clamp(1.75rem, 4vw, 2.2rem);
+		font-weight: 800;
+		line-height: 1.2;
 		scroll-margin-top: 1rem;
 	}
 	article :global(h3) {
 		margin: 1.5rem 0 0.35rem;
-		font-size: 1.12rem;
+		font-size: 1.25rem;
+		font-weight: 750;
 	}
 	article :global(p) {
 		margin: 0 0 0.95rem;
