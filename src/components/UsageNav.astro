@@ -1,0 +1,198 @@
+---
+import {
+	BookOpen, Box, ChevronDown, Cloud, Globe, Mail, MessagesSquare, PanelsTopLeft,
+	ReceiptText, ShieldCheck,
+} from '@lucide/astro';
+
+const groups = {
+	Policies: [
+		{ id: 'overview', label: 'Overview', icon: BookOpen },
+		{ id: 'privacy', label: 'Privacy rights', icon: ShieldCheck },
+		{ id: 'refunds', label: 'Refunds', icon: ReceiptText },
+	],
+	Services: [
+		{ id: 'plugin', label: 'Plugin', icon: Box },
+		{ id: 'website', label: 'Website', icon: Globe },
+		{ id: 'studio', label: 'Studio', icon: PanelsTopLeft },
+		{ id: 'atlas', label: 'Atlas', icon: Cloud },
+		{ id: 'discord', label: 'Discord', icon: MessagesSquare },
+	],
+};
+---
+
+<aside>
+	<div class="heading">
+		<img src="/logo.png" width="32" height="32" alt="" />
+		Oraxen
+		<button popovertarget="usage-nav">
+			On this page <ChevronDown size={16} aria-hidden="true" />
+		</button>
+	</div>
+	<nav id="usage-nav" aria-label="Usage and policies">
+		{Object.entries(groups).map(([title, links]) => (
+			<div>
+				<h2>{title}</h2>
+				{links.map(({ id, label, icon: Icon }) => (
+					<a href={`#${id}`}><Icon size={18} aria-hidden="true" />{label}</a>
+				))}
+			</div>
+		))}
+		<a href="#operator"><Mail size={18} aria-hidden="true" />Operator &amp; contact</a>
+	</nav>
+</aside>
+
+<script>
+	const nav = document.querySelector<HTMLElement>('#usage-nav')!;
+	const mobile = window.matchMedia('(max-width: 50rem)');
+	const sections = Array.from(nav.querySelectorAll('a'), link => ({
+		link,
+		target: document.getElementById(link.hash.slice(1))!,
+	}));
+
+	function highlightSection() {
+		const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+		let current = sections.findLast(({ target }) => target.getBoundingClientRect().top <= 100);
+		// Several short sections can share the same final scroll position.
+		if (atEnd) {
+			current = sections.find(({ link, target }) =>
+				link.hash === location.hash && target.getBoundingClientRect().top >= 0
+			) ?? sections.at(-1);
+		}
+		const link = current?.link ?? sections[0].link;
+		if (link.hasAttribute('aria-current')) return;
+
+		nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+		link.setAttribute('aria-current', 'location');
+	}
+
+	highlightSection();
+	window.addEventListener('scroll', highlightSection);
+	window.addEventListener('resize', highlightSection);
+	window.addEventListener('hashchange', highlightSection);
+
+	function updateLayout() {
+		nav.popover = mobile.matches ? 'auto' : null;
+	}
+
+	if ('popover' in HTMLElement.prototype) {
+		updateLayout();
+		mobile.addEventListener('change', updateLayout);
+		nav.addEventListener('click', (event) => {
+			if (event.target instanceof Element && event.target.closest('a') && nav.matches(':popover-open')) {
+				nav.hidePopover();
+			}
+		});
+	}
+</script>
+
+<style>
+	aside {
+		position: sticky;
+		top: 2rem;
+		max-height: calc(100dvh - 4rem);
+		overflow-y: auto;
+		scrollbar-width: thin;
+	}
+	.heading {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		margin: 0.25rem 0.75rem 2rem;
+		color: var(--heading);
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: -0.035em;
+	}
+	button {
+		display: none;
+	}
+	nav div {
+		margin-bottom: 1.5rem;
+	}
+	nav div:last-of-type {
+		padding-bottom: 1rem;
+		margin-bottom: 1rem;
+		border-bottom: 1px solid var(--line);
+	}
+	h2 {
+		margin: 0 0.75rem 0.45rem;
+		color: var(--muted);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.075em;
+		text-transform: uppercase;
+	}
+	a {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		border-radius: 6px;
+		padding: 0.55rem 0.75rem;
+		color: inherit;
+		font-size: 0.95rem;
+		font-weight: 500;
+		text-decoration: none;
+	}
+	a:hover {
+		background: #ffffff0a;
+		color: var(--heading);
+	}
+	a[aria-current] {
+		background: #87e5ce17;
+		color: var(--accent);
+	}
+	a:focus-visible {
+		outline-offset: -2px;
+	}
+	@media (max-width: 50rem) {
+		aside {
+			position: static;
+			max-height: none;
+		}
+		aside:has([popover]) {
+			position: sticky;
+			top: 0;
+			z-index: 1;
+			background: var(--surface);
+			border-bottom: 1px solid var(--line);
+		}
+		.heading {
+			height: 4rem;
+			margin: 0;
+			padding-inline: 1.25rem;
+			font-size: 1.1rem;
+		}
+		img {
+			width: 1.65rem;
+			height: 1.65rem;
+		}
+		aside:has([popover]) button {
+			display: flex;
+			align-items: center;
+			gap: 0.4rem;
+			margin-left: auto;
+			border: 0;
+			border-radius: 6px;
+			padding: 0.65rem;
+			background: #ffffff0d;
+			color: var(--heading);
+			font: 500 0.875rem 'Geist Variable', sans-serif;
+			cursor: pointer;
+		}
+		nav {
+			padding: 1rem;
+		}
+		nav[popover] {
+			inset: 4rem 0 auto;
+			margin: 0;
+			border: 0;
+			width: auto;
+			max-height: calc(100dvh - 6rem);
+			background: var(--surface);
+			color: inherit;
+		}
+		nav::backdrop {
+			background: #0008;
+		}
+	}
+</style>
