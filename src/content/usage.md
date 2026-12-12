@@ -8,7 +8,7 @@ description: "Terms governing the use of Oraxen software and services, including
 
 ## Overview
 
-These terms govern the use of the Oraxen plugin, website, Studio, Atlas and official Discord community. "We" and "us" refer to the [operator](#operator). "You" refers to the individual or organization using the software or services.
+These terms govern the use of the Oraxen plugin, website, studio, atlas and official Discord community. "We" and "us" refer to the [operator](#operator). "You" refers to the individual or organization using the software or services.
 
 By using Oraxen, you agree to the general terms below and the additional terms for each service you use. You must be legally entitled to enter into this agreement. If you accept these terms on behalf of an organization or server team, you must have authority to bind it.
 
@@ -17,18 +17,6 @@ By using Oraxen, you agree to the general terms below and the additional terms f
 ### Service access
 
 The listing and terms presented at checkout determine the price, the products and services included in your purchase and any conditions of access. You are responsible for paying the agreed price to the seller through the marketplace. The [Oraxen License](#plugin) governs use, modification and distribution of the plugin.
-
-We may offer hosted services free of charge. Where a feature requires approval or license verification, you must meet that requirement before using it.
-
-### Conditions of use
-
-You may use the services only for lawful purposes and within the permissions granted to you. You must keep account credentials and server pairing codes confidential. You may not access another person's account, workspace or server without authorization, interfere with service availability or circumvent access or usage limits.
-
-### Suspension, termination and review
-
-We may suspend access to an account, feature or file to address abuse, unlawful content or a security risk. Serious or repeated violations may result in termination of access to the affected service. Where appropriate and permitted, we will explain the grounds for the decision. You may [request a review](#operator) by identifying the affected account or file and explaining why you believe the decision was incorrect.
-
-Suspension or termination of a hosted service does not automatically revoke a separate license or cancel a purchase.
 
 ### Availability and changes
 
@@ -98,9 +86,17 @@ Vercel processes connection information to deliver and secure the website. When 
 
 ## Studio
 
+<div id="conditions-of-use"></div>
+
 ### Access and account use
 
-Individuals and businesses may register for Studio. You must have permission to manage any server you pair with a workspace. Pairing authorizes Studio to process the files you select for synchronization within the scope of your permissions.
+Individuals and businesses may register for Studio. You must keep your login credentials and server pairing codes confidential. You need authorization to access a workspace or pair a server with it. Pairing authorizes Studio to process the files you select for synchronization.
+
+### Suspension, termination and review
+
+We may suspend access to a Studio account or workspace to address unauthorized access, unlawful content or abuse of the service. Serious or repeated violations may result in termination of Studio access. Losing access to Studio does not automatically revoke your plugin license.
+
+Where appropriate and permitted, we will explain the grounds for the decision. To [request a review](#operator), identify the affected account or workspace and explain why you believe the decision was incorrect.
 
 ### Accounts, workspaces and privacy
 
