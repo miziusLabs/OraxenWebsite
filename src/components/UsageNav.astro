@@ -9,10 +9,10 @@ const groups = {
 	Policies: [
 		{ id: 'overview', label: 'Overview', icon: BookOpen },
 		{ id: 'privacy', label: 'Rights', icon: ShieldCheck },
-		{ id: 'refunds', label: 'Refunds', icon: ReceiptText },
 	],
 	Services: [
 		{ id: 'plugin', label: 'Plugin', icon: Box },
+		{ id: 'refunds', label: 'Refunds', icon: ReceiptText },
 		{ id: 'website', label: 'Website', icon: Globe },
 		{ id: 'studio', label: 'Studio', icon: PanelsTopLeft },
 		{ id: 'atlas', label: 'Atlas', icon: Cloud },
@@ -136,6 +136,9 @@ const groups = {
 	}
 	a + a {
 		margin-top: 0.1875rem;
+	}
+	a[href="#refunds"] {
+		padding-inline-start: 1.875rem;
 	}
 	a:hover {
 		background: #ffffff0a;
