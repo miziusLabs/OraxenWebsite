@@ -44,13 +44,14 @@ Depending on applicable law, you may have the following rights.
 
 ## Refunds
 
-1. **Check your receipt.** It identifies the marketplace and seller. On BuiltByBit, follow the [refund and dispute process](https://builtbybit.com/help/users/purchase-problems/can-i-receive-a-refund). On Spigot, check the listing and receipt for the seller's refund process.
-2. **Choose a support channel.** Contact the marketplace, email [support@oraxen.com](mailto:support@oraxen.com) or open a private [Discord support ticket](https://discord.gg/pkpJFt43C7).
-3. **Describe the problem.** Include the marketplace and order reference. Tell us, for example, if you never received the plugin, paid twice or found that the plugin didn't work as advertised. Keep card details and payment passwords private.
+1. **Start where you paid.** If your marketplace, bank or payment provider, such as Stripe, offers a refund option for your purchase, use it first. Check your receipt and the marketplace listing for instructions.
+2. **Contact us if you can't get a refund that way.** Email [support@oraxen.com](mailto:support@oraxen.com) or open a private [Discord support ticket](https://discord.gg/pkpJFt43C7). Include the marketplace, your order reference and what went wrong. Keep card details and payment passwords private.
 
-A chargeback through your bank or payment provider is a separate dispute. Check the marketplace's dispute process before starting one.
+> **Bought Oraxen on BuiltByBit?**
+>
+> [BuiltByBit's refund process](https://builtbybit.com/help/users/purchases/refunds/) starts with a request to us. If we decline or five days pass without a reply, you can open a transaction dispute on BuiltByBit. A bank or payment-provider chargeback prevents BuiltByBit from refunding that transaction.
 
-We may offer a refund at our discretion even when the law and marketplace rules do not require one. You keep all statutory rights, including any right to withdraw from a purchase or seek a remedy when digital content is missing or does not conform to the contract.
+Refunds from Oraxen are at our discretion unless applicable law or marketplace rules require a refund. You keep all statutory rights, including any right to withdraw from a purchase or seek a remedy when digital content is missing or does not conform to the contract.
 
 ## Plugin
 
