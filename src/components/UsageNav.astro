@@ -1,6 +1,6 @@
 ---
 import {
-	BookOpen, Box, ChevronDown, Cloud, Globe, Mail, PanelsTopLeft,
+	BookOpen, Box, Cloud, Globe, Mail, PanelsTopLeft,
 	ReceiptText, ShieldCheck,
 } from '@lucide/astro';
 import Discord from '../assets/discord.svg';
@@ -25,9 +25,6 @@ const groups = {
 	<div class="heading">
 		<img src="/logo.png" width="32" height="32" alt="" />
 		Oraxen
-		<button popovertarget="usage-nav">
-			On this page <ChevronDown size={16} aria-hidden="true" />
-		</button>
 	</div>
 	<nav id="usage-nav" aria-label="Usage and policies">
 		{Object.entries(groups).map(([title, links]) => (
@@ -44,7 +41,6 @@ const groups = {
 
 <script>
 	const nav = document.querySelector<HTMLElement>('#usage-nav')!;
-	const mobile = window.matchMedia('(max-width: 50rem)');
 	const sections = Array.from(nav.querySelectorAll('a'), link => ({
 		link,
 		target: document.getElementById(link.hash.slice(1))!,
@@ -70,20 +66,6 @@ const groups = {
 	window.addEventListener('scroll', highlightSection);
 	window.addEventListener('resize', highlightSection);
 	window.addEventListener('hashchange', highlightSection);
-
-	function updateLayout() {
-		nav.popover = mobile.matches ? 'auto' : null;
-	}
-
-	if ('popover' in HTMLElement.prototype) {
-		updateLayout();
-		mobile.addEventListener('change', updateLayout);
-		nav.addEventListener('click', (event) => {
-			if (event.target instanceof Element && event.target.closest('a') && nav.matches(':popover-open')) {
-				nav.hidePopover();
-			}
-		});
-	}
 </script>
 
 <style>
@@ -103,9 +85,6 @@ const groups = {
 		font-size: 1.25rem;
 		font-weight: 700;
 		letter-spacing: -0.035em;
-	}
-	button {
-		display: none;
 	}
 	nav div {
 		margin-bottom: 1rem;
@@ -156,50 +135,18 @@ const groups = {
 			position: static;
 			max-height: none;
 		}
-		aside:has([popover]) {
-			position: sticky;
-			top: 0;
-			z-index: 1;
-			background: var(--surface);
-			border-bottom: 1px solid var(--line);
-		}
 		.heading {
-			height: 3.5rem;
-			margin: 0;
-			padding-inline: 1.25rem;
+			max-width: 40rem;
+			margin-inline: auto;
+			padding: 1.25rem 1.25rem 0;
 			font-size: 1.1rem;
 		}
 		img {
 			width: 1.65rem;
 			height: 1.65rem;
 		}
-		aside:has([popover]) button {
-			display: flex;
-			align-items: center;
-			gap: 0.4rem;
-			margin-left: auto;
-			border: 0;
-			border-radius: 6px;
-			padding: 0.65rem;
-			background: #ffffff0d;
-			color: var(--heading);
-			font: 500 0.875rem 'Geist Variable', sans-serif;
-			cursor: pointer;
-		}
 		nav {
-			padding: 0.75rem 1rem;
-		}
-		nav[popover] {
-			inset: 3.5rem 0 auto;
-			margin: 0;
-			border: 0;
-			width: auto;
-			max-height: calc(100dvh - 5rem);
-			background: var(--surface);
-			color: inherit;
-		}
-		nav::backdrop {
-			background: #0008;
+			display: none;
 		}
 	}
 </style>
