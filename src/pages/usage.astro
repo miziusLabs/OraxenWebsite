@@ -21,10 +21,7 @@ import { Content, frontmatter } from '../content/usage.md';
 		<div class="layout">
 			<UsageNav />
 			<main>
-				<header>
-					<h1>{frontmatter.title}</h1>
-					<span>Draft</span>
-				</header>
+				<h1>{frontmatter.title}</h1>
 				<article>
 					<Content />
 				</article>
@@ -63,12 +60,6 @@ import { Content, frontmatter } from '../content/usage.md';
 	main {
 		overflow-wrap: anywhere;
 	}
-	header {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: clamp(0.5rem, 2vw, 0.9rem);
-	}
 	h1 {
 		margin: 0;
 		color: var(--heading);
@@ -76,14 +67,6 @@ import { Content, frontmatter } from '../content/usage.md';
 		font-weight: 650;
 		line-height: 1.15;
 		letter-spacing: -0.04em;
-	}
-	header span {
-		padding: 0.15rem 0.55rem;
-		background: #f4bc4b1a;
-		color: #f1cc83;
-		border-radius: 6px;
-		font-size: 0.8rem;
-		font-weight: 550;
 	}
 	.layout :global(:focus-visible) {
 		outline: 2px solid var(--accent);
