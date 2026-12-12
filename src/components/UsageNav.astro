@@ -1,0 +1,152 @@
+---
+import {
+	BookOpen, Box, Cloud, Globe, Mail, PanelsTopLeft,
+	ReceiptText, ShieldCheck,
+} from '@lucide/astro';
+import Discord from '../assets/discord.svg';
+
+const groups = {
+	Policies: [
+		{ id: 'overview', label: 'Overview', icon: BookOpen },
+		{ id: 'privacy', label: 'Rights', icon: ShieldCheck },
+	],
+	Services: [
+		{ id: 'plugin', label: 'Plugin', icon: Box },
+		{ id: 'refunds', label: 'Refunds', icon: ReceiptText },
+		{ id: 'website', label: 'Website', icon: Globe },
+		{ id: 'studio', label: 'Studio', icon: PanelsTopLeft },
+		{ id: 'atlas', label: 'Atlas', icon: Cloud },
+		{ id: 'discord', label: 'Discord', icon: Discord },
+	],
+};
+---
+
+<aside>
+	<div class="heading">
+		<img src="/logo.png" width="32" height="32" alt="" />
+		Oraxen
+	</div>
+	<nav id="usage-nav" aria-label="Usage and policies">
+		{Object.entries(groups).map(([title, links]) => (
+			<div>
+				<h2>{title}</h2>
+				{links.map(({ id, label, icon: Icon }) => (
+					<a href={`#${id}`}><Icon width={18} height={18} aria-hidden="true" />{label}</a>
+				))}
+			</div>
+		))}
+		<a href="#operator"><Mail size={18} aria-hidden="true" />Operator &amp; contact</a>
+	</nav>
+</aside>
+
+<script>
+	const nav = document.querySelector<HTMLElement>('#usage-nav')!;
+	const sections = Array.from(nav.querySelectorAll('a'), link => ({
+		link,
+		target: document.getElementById(link.hash.slice(1))!,
+	}));
+
+	function highlightSection() {
+		const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+		let current = sections.findLast(({ target }) => target.getBoundingClientRect().top <= 100);
+		// Several short sections can share the same final scroll position.
+		if (atEnd) {
+			current = sections.find(({ link, target }) =>
+				link.hash === location.hash && target.getBoundingClientRect().top >= 0
+			) ?? sections.at(-1);
+		}
+		const link = current?.link ?? sections[0].link;
+		if (link.hasAttribute('aria-current')) return;
+
+		nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+		link.setAttribute('aria-current', 'location');
+	}
+
+	highlightSection();
+	window.addEventListener('scroll', highlightSection);
+	window.addEventListener('resize', highlightSection);
+	window.addEventListener('hashchange', highlightSection);
+</script>
+
+<style>
+	aside {
+		position: sticky;
+		top: 1.5rem;
+		max-height: calc(100dvh - 3rem);
+		overflow-y: auto;
+		scrollbar-width: thin;
+	}
+	.heading {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		margin: 0.25rem 0.75rem 1.25rem;
+		color: var(--heading);
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: -0.035em;
+	}
+	nav div {
+		margin-bottom: 1rem;
+	}
+	nav div:last-of-type {
+		padding-bottom: 0.625rem;
+		margin-bottom: 0.625rem;
+		border-bottom: 1px solid var(--line);
+	}
+	h2 {
+		margin: 0 0.75rem 0.25rem;
+		color: var(--muted);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.075em;
+		text-transform: uppercase;
+	}
+	a {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		border-radius: 6px;
+		padding: 0.3125rem 0.75rem;
+		color: inherit;
+		font-size: 0.95rem;
+		font-weight: 500;
+		text-decoration: none;
+	}
+	a + a {
+		margin-top: 0.1875rem;
+	}
+	a[href="#refunds"] {
+		padding-inline-start: 1.875rem;
+	}
+	a:hover {
+		background: #ffffff0a;
+		color: var(--heading);
+	}
+	a[aria-current] {
+		background: #87e5ce17;
+		color: var(--accent);
+	}
+	a:focus-visible {
+		outline-offset: -2px;
+	}
+	@media (max-width: 50rem) {
+		aside {
+			position: static;
+			max-height: none;
+		}
+		.heading {
+			max-width: 40rem;
+			margin-inline: auto;
+			padding: 1.25rem 1.25rem 0;
+			font-size: 1.1rem;
+		}
+		img {
+			width: 1.65rem;
+			height: 1.65rem;
+		}
+		nav {
+			display: none;
+		}
+	}
+</style>

@@ -1,0 +1,174 @@
+---
+import '@fontsource-variable/geist';
+import AnimatedBackground from '../components/AnimatedBackground.astro';
+import UsageNav from '../components/UsageNav.astro';
+import { Content, frontmatter } from '../content/usage.md';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#111615" />
+		<meta name="description" content={frontmatter.description} />
+		<meta name="robots" content="noindex" />
+		<link rel="icon" type="image/png" href="/logo.png" />
+		<title>{frontmatter.title} | Oraxen</title>
+	</head>
+	<body>
+		<AnimatedBackground />
+		<div class="layout">
+			<UsageNav />
+			<main>
+				<h1>{frontmatter.title}</h1>
+				<article>
+					<Content />
+				</article>
+			</main>
+		</div>
+	</body>
+</html>
+
+<style>
+	body {
+		--surface: #111615;
+		--line: #ffffff1a;
+		--heading: #f4f7f6;
+		--muted: #97a6a3;
+		--accent: #8fe7c2;
+		margin: 0;
+		background: var(--surface);
+		color: #d1d9d7;
+		font: 1rem/1.5 'Geist Variable', system-ui, sans-serif;
+		color-scheme: dark;
+		-webkit-font-smoothing: antialiased;
+	}
+	body :global(#background-canvas) {
+		opacity: 0.25;
+	}
+	.layout {
+		position: relative;
+		display: grid;
+		grid-template-columns: 14rem minmax(0, 46rem);
+		gap: clamp(3rem, 7vw, 6rem);
+		align-items: start;
+		max-width: 66rem;
+		margin-inline: auto;
+		padding: 1.5rem 2rem 3rem;
+	}
+	main {
+		overflow-wrap: anywhere;
+	}
+	h1 {
+		margin: 0;
+		color: var(--heading);
+		font-size: clamp(1.75rem, 8.5vw, 2.75rem);
+		font-weight: 650;
+		line-height: 1.15;
+		letter-spacing: -0.04em;
+	}
+	.layout :global(:focus-visible) {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+	article :global([id]) {
+		scroll-margin-top: 1.5rem;
+	}
+	/* Keep old fragment links aligned with the headings they precede. */
+	article :global(div[id]:empty),
+	article :global(h2) {
+		margin-top: 1.75rem;
+	}
+	article :global(h2),
+	article :global(h3) {
+		line-height: 1.3;
+		color: var(--heading);
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+	article :global(h2) {
+		margin-bottom: 0.5rem;
+		font-size: clamp(1.5rem, 3vw, 1.875rem);
+	}
+	article :global(h3) {
+		margin: 1.125rem 0 0.375rem;
+		font-size: 1.25rem;
+	}
+	article :global(p),
+	article :global(ul),
+	article :global(ol) {
+		margin-block: 0 0.625rem;
+	}
+	article :global(strong) {
+		color: var(--heading);
+		font-weight: 600;
+	}
+	article :global(a) {
+		color: var(--accent);
+		text-underline-offset: 0.2em;
+		text-decoration-color: #8fe7c266;
+	}
+	article :global(a:hover) {
+		text-decoration-color: currentColor;
+	}
+	article :global(blockquote) {
+		margin: 0.875rem 0;
+		padding: 0.625rem 1.25rem;
+		border-radius: 8px;
+		background: linear-gradient(to right, #36bfa0 4px, #123633 4px);
+		color: #d9f4ee;
+	}
+	article :global(blockquote p) {
+		margin: 0;
+	}
+	article :global(blockquote strong) {
+		color: var(--accent);
+	}
+	article :global(ul) {
+		padding-left: 1.4rem;
+	}
+	article :global(ul li::marker) {
+		color: var(--muted);
+	}
+	article :global(li + li) {
+		margin-top: 0.1875rem;
+	}
+	article :global(ol) {
+		list-style: none;
+		padding: 0;
+	}
+	article :global(ol li) {
+		position: relative;
+		margin: 0;
+		padding-left: 2.5rem;
+	}
+	article :global(ol li:not(:last-child)) {
+		padding-bottom: 0.75rem;
+		background: linear-gradient(var(--line), var(--line)) 0.82rem 0 / 2px 100% no-repeat;
+	}
+	article :global(ol li::before) {
+		content: counter(list-item);
+		position: absolute;
+		left: 0;
+		width: 1.75rem;
+		line-height: 1.75rem;
+		text-align: center;
+		border-radius: 50%;
+		background: #293634;
+		color: var(--heading);
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+	@media (max-width: 50rem) {
+		.layout {
+			display: block;
+			padding: 0;
+		}
+		main {
+			max-width: 40rem;
+			padding: 1.25rem 1.25rem 2rem;
+			margin-inline: auto;
+		}
+	}
+</style>
