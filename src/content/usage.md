@@ -58,7 +58,7 @@ The marketplace and its payment providers process payment information under thei
 
 ### Refunds
 
-Unless applicable law or marketplace rules require a refund, Oraxen may grant or decline a refund at its discretion.
+We issue refunds when required by law or marketplace rules. In all other cases, we review each request individually and may offer a refund at our discretion.
 
 1. **Refunds through the original payment channel.** Where available, first request a refund through the marketplace, bank or payment provider used for the purchase, such as Stripe. Follow the procedure applicable to the transaction.
 2. **Requests to Oraxen.** If that procedure is unavailable or unsuccessful, email [support@oraxen.com](mailto:support@oraxen.com) or open a private [Discord support ticket](https://discord.gg/pkpJFt43C7). Include the marketplace, order reference and grounds for the request.
