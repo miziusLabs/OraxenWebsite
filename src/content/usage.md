@@ -45,7 +45,7 @@ Depending on applicable law, you may have the following rights.
 ## Refunds
 
 1. **Start where you paid.** If your marketplace, bank or payment provider, such as Stripe, offers a refund option for your purchase, use it first. Check your receipt and the marketplace listing for instructions.
-2. **Contact us if you can't get a refund that way.** Email [support@oraxen.com](mailto:support@oraxen.com) or open a private [Discord support ticket](https://discord.gg/pkpJFt43C7). Include the marketplace, your order reference and what went wrong. Keep card details and payment passwords private.
+2. **Contact us if you can't get a refund that way.** Email [support@oraxen.com](mailto:support@oraxen.com) or open a private [Discord support ticket](https://discord.gg/pkpJFt43C7). Include the marketplace, your order reference and what went wrong.
 
 > **Bought Oraxen on BuiltByBit?**
 >
