@@ -25,9 +25,10 @@ We may restrict access to a service to address abuse, unlawful content or securi
 A restriction on one service does not automatically affect access to another, cancel your plugin purchase or limit your statutory rights.
 
 <div id="privacy"></div>
+<div id="privacy-rights"></div>
 <div id="privacy-rights-and-retention"></div>
 
-## Privacy rights
+## Rights
 
 Email [support@oraxen.com](mailto:support@oraxen.com) to exercise a right or ask how long we keep your data. Tell us which service you used and what you'd like us to do.
 
